@@ -1,0 +1,30 @@
+window.__LESSON__ = {
+  words: [
+    {"word":"和太鼓","reading":"わだいこ","meaning":"Japanese drums"},
+    {"word":"サークル","reading":"サークル","meaning":"club"},
+    {"word":"入る","reading":"はいる","meaning":"to join (e.g. join a circle)"},
+    {"word":"誘う","reading":"さそう","meaning":"to invite"},
+    {"word":"おかげで","reading":"おかげで","meaning":"fortunately / thanks to ~"},
+    {"word":"増える","reading":"ふえる","meaning":"to increase"},
+    {"word":"ゲストハウス","reading":"ゲストハウス","meaning":"guest house"},
+    {"word":"SNS","reading":"エスエヌエス","meaning":"social media (literally social networking service)"},
+    {"word":"やりとり","reading":"やりとり","meaning":"communication"},
+    {"word":"~以外","reading":"~いがい","meaning":"besides ~ / outside of ~ (e.g. outside of work)"},
+    {"word":"うまい","reading":"うまい","meaning":"good at"},
+    {"word":"ドラマ","reading":"ドラマ","meaning":"drama"},
+    {"word":"ほとんど","reading":"ほとんど","meaning":"mostly"},
+    {"word":"セリフ","reading":"セリフ","meaning":"lines"},
+    {"word":"アイディア","reading":"アイディア","meaning":"idea"},
+    {"word":"笑う","reading":"わらう","meaning":"to laugh"},
+    {"word":"そろそろ","reading":"そろそろ","meaning":"by now"},
+    {"word":"~のころ","reading":"~のころ","meaning":"around ~ (e.g. around the beginning)"},
+    {"word":"苦労する","reading":"くろうする","meaning":"to have hard time"},
+    {"word":"締め日","reading":"しめび","meaning":"accounting deadline"},
+    {"word":"納期","reading":"のうき","meaning":"delivery deadline"},
+    {"word":"友だちリクエスト","reading":"ともだちリクエスト","meaning":"friend request"},
+    {"word":"承認する","reading":"しょうにんする","meaning":"to approve"},
+    {"word":"授業","reading":"じゅぎょう","meaning":"class"},
+    {"word":"問題","reading":"もんだい","meaning":"problem"},
+    {"word":"感謝する","reading":"かんしゃする","meaning":"to appreciate"}
+  ]
+};

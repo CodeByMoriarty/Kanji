@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Review Test · Nihongo Cards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body class="flex min-h-screen flex-col bg-washi">
+
+  <header class="sticky top-0 z-30 border-b border-line bg-paper/85 backdrop-blur">
+    <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
+      <a href="../index.html" aria-label="Back to Nihongo Cards home" class="flex items-center gap-2.5 rounded-lg font-bold tracking-tight hover:text-seal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-seal">
+        <span class="grid size-8 place-items-center rounded-lg bg-ink text-lg font-black text-paper">あ</span>
+        <span><span class="block">Nihongo Cards</span><span class="block text-xs font-medium text-ink/55">← Back to home</span></span>
+      </a>
+      <span class="rounded-full bg-paper-deep px-3 py-1.5 text-sm font-medium">Review test</span>
+    </div>
+  </header>
+
+  <main class="mx-auto w-full max-w-4xl flex-1 px-4 pb-16 pt-6 sm:pt-10">
+    <h1 class="text-center text-2xl font-black tracking-tight sm:text-3xl">ステイアウト前のまとめテスト</h1>
+    <p class="mx-auto mt-1 max-w-xl text-center text-sm text-ink/55">
+      Type the hiragana in each box, then press Check. Enter jumps to the next box. Works offline.
+    </p>
+
+    <div class="mt-5 flex justify-center gap-2">
+      <button id="modeTable" type="button" class="pill" data-on="true">Table test</button>
+      <button id="modeFlash" type="button" class="pill" data-on="false">Flashcards</button>
+    </div>
+
+    <div id="tabs" class="mt-4 flex gap-2 overflow-x-auto pb-2"></div>
+
+    <section class="mt-2 rounded-2xl border border-line bg-white shadow-card">
+      <div class="flex items-center justify-between gap-3 rounded-t-2xl border-b border-line bg-paper-deep/60 px-4 py-3">
+        <h2 id="title" class="font-bold"></h2>
+        <p class="shrink-0 text-sm">点数：<span id="score" class="text-lg font-bold tabular-nums text-seal">–</span></p>
+      </div>
+      <div id="body" class="p-4"></div>
+    </section>
+
+    <div id="bar" class="sticky bottom-3 z-20 mt-4">
+      <div class="flex gap-2">
+        <button id="check" type="button" class="btn btn-primary flex-1 shadow-md">Check</button>
+        <button id="show" type="button" class="btn flex-1 bg-white shadow-md">Show answers</button>
+        <button id="again" type="button" class="btn flex-1 bg-white shadow-md">New set</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pb-8 text-center text-xs text-ink/35">
+    Made by <a href="https://andrewl.cv" target="_blank" rel="noopener" class="underline transition hover:text-seal">DORU</a>
+  </footer>
+
+  <script src="../assets/js/core.js"></script>
+  <script src="../data/reviewer.js"></script>
+  <script src="../assets/js/reviewer.js"></script>
+</body>
+</html>

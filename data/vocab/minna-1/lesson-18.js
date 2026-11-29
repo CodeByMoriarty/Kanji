@@ -1,0 +1,33 @@
+window.__LESSON__ = {
+  words: [
+    {"word":"できます","reading":"できます","meaning":"be able to, can"},
+    {"word":"洗います","reading":"あらいます","meaning":"wash"},
+    {"word":"弾きます","reading":"ひきます","meaning":"play (stringed instrument or piano, etc.)"},
+    {"word":"歌います","reading":"うたいます","meaning":"sing"},
+    {"word":"集めます","reading":"あつめます","meaning":"collect, gather"},
+    {"word":"捨てます","reading":"すてます","meaning":"throw away"},
+    {"word":"換えます","reading":"かえます","meaning":"exchange, change"},
+    {"word":"運転します","reading":"うんてんします","meaning":"drive"},
+    {"word":"予約します","reading":"よやくします","meaning":"reserve, book"},
+    {"word":"見学します","reading":"けんがくします","meaning":"visit some place for study"},
+    {"word":"ピアノ","reading":"ピアノ","meaning":"piano"},
+    {"word":"～メートル","reading":"～メートル","meaning":"~ meter"},
+    {"word":"国際～","reading":"こくさい～","meaning":"international ~"},
+    {"word":"現金","reading":"げんきん","meaning":"cash"},
+    {"word":"趣味","reading":"しゅみ","meaning":"hobby"},
+    {"word":"日記","reading":"にっき","meaning":"diary"},
+    {"word":"お祈り","reading":"おいのり","meaning":"prayer"},
+    {"word":"お祈りをします","reading":"おいのりをします","meaning":"pray"},
+    {"word":"課長","reading":"かちょう","meaning":"section chief"},
+    {"word":"部長","reading":"ぶちょう","meaning":"department chief"},
+    {"word":"社長","reading":"しゃちょう","meaning":"president of a company"},
+    {"word":"動物","reading":"どうぶつ","meaning":"animal"},
+    {"word":"馬","reading":"うま","meaning":"horse"},
+    {"word":"へえ","reading":"へえ","meaning":"Really! (used when expressing surprise)"},
+    {"word":"それはおもしろいですね","reading":"それはおもしろいですね","meaning":"That must be interesting"},
+    {"word":"なかなか","reading":"なかなか","meaning":"not easily (used with negatives)"},
+    {"word":"牧場","reading":"ぼくじょう","meaning":"ranch, stock farm"},
+    {"word":"ほんとうですか","reading":"ほんとうですか","meaning":"Really?"},
+    {"word":"ぜひ","reading":"ぜひ","meaning":"by all means"}
+  ]
+};

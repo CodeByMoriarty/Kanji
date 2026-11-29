@@ -1,0 +1,15 @@
+{
+  "name": "nihongo-cards",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Japanese flashcards for Irodori and Minna no Nihongo",
+  "scripts": {
+    "build": "tailwindcss -i ./src/input.css -o ./assets/css/app.css --minify",
+    "dev": "tailwindcss -i ./src/input.css -o ./assets/css/app.css --watch",
+    "serve": "python3 -m http.server 8000"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

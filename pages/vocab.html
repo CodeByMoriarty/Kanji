@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ことばカード · Nihongo Cards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body class="flex min-h-screen flex-col bg-washi">
+
+  <header class="sticky top-0 z-30 border-b border-line bg-paper/85 backdrop-blur">
+    <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
+      <a href="../index.html" class="flex items-center gap-2.5 font-bold tracking-tight">
+        <span class="grid size-8 place-items-center rounded-lg bg-ink text-lg font-black text-paper">あ</span>
+        Nihongo Cards
+      </a>
+      <a href="reviewer.html" class="rounded-full px-3 py-1.5 text-sm text-ink/60 transition hover:bg-paper-deep hover:text-ink">Review test</a>
+    </div>
+  </header>
+
+  <main id="main" class="mx-auto w-full max-w-md flex-1 px-4 pb-12 pt-6 [--c:var(--color-seal)] sm:pt-10">
+    <nav id="crumbs" aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs text-ink/55"></nav>
+
+    <div id="lessonError" class="mt-8 hidden rounded-2xl border border-line bg-white p-6 text-center shadow-card">
+      <p class="text-lg font-bold">Something went wrong</p>
+      <p data-message class="mt-1 text-sm text-ink/60"></p>
+      <a href="../index.html" class="btn btn-primary mt-5">Back to lessons</a>
+    </div>
+
+    <div id="stage" class="hidden">
+      <div class="mt-4 flex items-end justify-between gap-4">
+        <div class="min-w-0">
+          <p id="kicker" class="text-xs font-medium tracking-wide text-(--c)"></p>
+          <h1 id="title" class="text-xl font-bold"></h1>
+        </div>
+        <p id="counter" aria-live="polite" class="shrink-0 text-sm tabular-nums text-ink/60"></p>
+      </div>
+
+      <div role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+           class="mb-6 mt-3 h-1 overflow-hidden rounded-full bg-line">
+        <div id="progress" class="h-full rounded-full bg-(--c) transition-[width] duration-300 motion-reduce:transition-none"></div>
+      </div>
+
+      <div id="scene" class="h-72 cursor-pointer select-none perspective-[1600px] sm:h-80">
+        <div id="card" data-flipped="false"
+             class="relative size-full transform-3d transition-transform duration-500 ease-flip motion-reduce:transition-none data-[flipped=true]:rotate-y-180">
+
+          <div class="face border border-line bg-white px-6 shadow-card">
+            <span id="seal" class="absolute right-4 top-4 rotate-2 rounded-sm border-2 border-(--c) px-2 py-1 text-[11px] font-bold tracking-wide text-(--c)"></span>
+            <p id="word" class="text-center font-bold break-words"></p>
+            <p class="absolute bottom-5 text-xs tracking-wide text-ink/40">Tap to flip</p>
+          </div>
+
+          <div class="face rotate-y-180 bg-navy px-8 text-center text-paper shadow-card">
+            <p id="reading" class="mb-4 text-2xl tracking-wide sm:text-3xl"></p>
+            <button id="speak" type="button" aria-label="Listen" title="Listen"
+                    class="mb-3 grid size-10 place-items-center rounded-full border border-paper/30 transition hover:bg-white/10 active:scale-95">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="size-5" aria-hidden="true">
+                <path d="M3 10v4h4l5 5V5L7 10H3z"/>
+                <path d="M16.5 12a4.5 4.5 0 0 0-2.5-4.03v8.06A4.5 4.5 0 0 0 16.5 12z"/>
+                <path d="M14 4.13v2.06a7 7 0 0 1 0 11.62v2.06a9 9 0 0 0 0-15.74z"/>
+              </svg>
+            </button>
+            <div class="mb-4 h-0.5 w-10 bg-gold"></div>
+            <p id="meaning" class="text-xl font-medium sm:text-2xl"></p>
+            <p id="wordSmall" class="absolute bottom-5 text-sm text-paper/50"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 grid grid-cols-[1fr_auto_1fr] gap-3">
+        <button id="prev" type="button" class="btn">← Prev</button>
+        <button id="shuffle" type="button" class="btn px-4" aria-label="Shuffle cards" title="Shuffle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true">
+            <path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+          </svg>
+          Shuffle
+        </button>
+        <button id="next" type="button" class="btn btn-primary">Next →</button>
+      </div>
+
+      <div id="lessonNav" class="mt-8 flex gap-3 border-t border-line pt-6"></div>
+
+      <p class="mt-6 text-center text-xs text-ink/40">Space to flip · ← → to move · swipe on touch screens</p>
+    </div>
+  </main>
+
+  <footer class="pb-8 text-center text-xs text-ink/35">
+    Made by <a href="https://andrewl.cv" target="_blank" rel="noopener" class="underline transition hover:text-seal">DORU</a>
+  </footer>
+
+  <script src="../data/catalog.js"></script>
+  <script src="../assets/js/core.js"></script>
+  <script src="../assets/js/deck.js"></script>
+  <script src="../assets/js/vocab.js"></script>
+</body>
+</html>

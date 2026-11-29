@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+/* Only scan markup and scripts; lesson data never contains class names. */
+@source not "../data";
+@source not "../node_modules";
+
+@theme {
+  --font-sans: "Zen Kaku Gothic New", ui-sans-serif, system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif;
+
+  --color-paper: #fbf6ec;
+  --color-paper-deep: #f3ecdd;
+  --color-ink: #2a241c;
+  --color-line: #e4d8be;
+  --color-seal: #a2403b;
+  --color-gold: #b4893f;
+  --color-navy: #33506a;
+  --color-moss: #6b7f4f;
+
+  --shadow-card: 0 10px 30px -14px rgb(42 36 28 / 0.35);
+  --shadow-lift: 0 14px 28px -18px rgb(42 36 28 / 0.45);
+
+  --ease-flip: cubic-bezier(0.4, 0.2, 0.2, 1);
+
+  --animate-pop: pop 0.25s ease both;
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+  ruby {
+    ruby-position: over;
+  }
+  rt {
+    @apply text-[0.55em] font-normal opacity-75;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-(--c,var(--color-seal));
+  }
+}
+
+/* Soft washi-paper backdrop used on every page. */
+@utility bg-washi {
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgb(180 137 63 / 0.08), transparent 40%),
+    radial-gradient(circle at 92% 90%, rgb(51 80 106 / 0.07), transparent 45%);
+  background-attachment: fixed;
+}
+
+@layer components {
+  /* Neutral button used for controls and secondary actions. */
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-xl border border-line bg-paper px-4 py-3 text-sm font-medium text-ink
+      transition hover:border-gold hover:bg-paper-deep active:translate-y-px active:scale-[0.98]
+      disabled:pointer-events-none disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply border-ink bg-ink text-paper hover:border-ink hover:bg-ink/90;
+  }
+
+  /* Pill used for tabs and mode switches; highlighted with data-on="true". */
+  .pill {
+    @apply shrink-0 cursor-pointer rounded-full border border-line bg-white px-4 py-1.5 text-sm text-ink/70 transition
+      hover:border-gold hover:text-ink data-[on=true]:border-ink data-[on=true]:bg-ink data-[on=true]:text-paper;
+  }
+
+  /* Face of a flip card; pair with the 3D container utilities. */
+  .face {
+    @apply absolute inset-0 flex flex-col items-center justify-center rounded-2xl backface-hidden;
+  }
+
+  /* Underlined answer input used by the review test. */
+  .answer {
+    @apply w-full min-w-0 border-0 border-b-2 border-line bg-transparent px-1 py-0.5 text-lg outline-none transition-colors
+      focus:border-navy data-[state=ok]:border-emerald-500 data-[state=ok]:bg-emerald-50
+      data-[state=bad]:border-seal data-[state=bad]:bg-red-50;
+  }
+}
