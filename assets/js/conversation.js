@@ -196,7 +196,7 @@
   $("scene").addEventListener("click", flip);
   $("speak").addEventListener("click", (e) => {
     e.stopPropagation();
-    if (current) N.speak(current.a.map(spoken).join(" "));
+    if (current) N.speak(current.a.map(spoken).join(" "), 0.9, "en-US");
   });
   $("prev").addEventListener("click", () => go(-1));
   $("next").addEventListener("click", () => go(1));

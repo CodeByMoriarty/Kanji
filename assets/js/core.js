@@ -55,18 +55,18 @@
     window.speechSynthesis.addEventListener?.("voiceschanged", pickVoice);
   }
 
-  function speak(text, rate = 0.9) {
+  function speak(text, rate = 0.9, lang = "ja-JP") {
     if (!("speechSynthesis" in window)) return;
-    // Voice lists can appear after the page loads; refresh on each user request.
-    pickVoice();
-    if (!jaVoice) {
-      window.alert("No Japanese speech voice is installed. Add a Japanese voice in your browser or system settings, then reload this page.");
-      return;
+    let voice = null;
+    if (lang.toLowerCase().startsWith("ja")) {
+      // Voice lists can appear after the page loads; refresh on each user request.
+      pickVoice();
+      voice = jaVoice;
     }
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = "ja-JP";
-    utter.voice = jaVoice;
+    utter.lang = lang;
+    if (voice) utter.voice = voice;
     utter.rate = rate;
     window.speechSynthesis.speak(utter);
   }
