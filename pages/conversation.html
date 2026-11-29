@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>会話項目 · Nihongo Cards</title>
+  <meta name="description" content="212 conversation questions with model answers for interview practice.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body class="flex min-h-screen flex-col bg-washi">
+
+  <header class="sticky top-0 z-30 border-b border-line bg-paper/85 backdrop-blur">
+    <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
+      <a href="../index.html" aria-label="Back to Nihongo Cards home" class="flex items-center gap-2.5 rounded-lg font-bold tracking-tight hover:text-seal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-seal">
+        <span class="grid size-8 place-items-center rounded-lg bg-ink text-lg font-black text-paper">あ</span>
+        <span><span class="block">Nihongo Cards</span><span class="block text-xs font-medium text-ink/55">← Back to home</span></span>
+      </a>
+      <span class="rounded-full bg-paper-deep px-3 py-1.5 text-sm font-medium">会話項目</span>
+    </div>
+  </header>
+
+  <main id="main" class="mx-auto w-full max-w-md flex-1 px-4 pb-12 pt-6 [--c:var(--color-seal)] sm:pt-10">
+    <noscript><p class="rounded-2xl border border-line bg-white p-6 text-center text-sm text-ink/60">JavaScript is required to show the cards.</p></noscript>
+
+    <div id="stage" data-furi="on" class="data-[furi=off]:[&_rt]:hidden">
+      <p class="text-xs font-medium tracking-wide text-(--c)">Interview practice · 212 questions</p>
+      <h1 class="text-xl font-bold">会話項目</h1>
+      <p class="mt-1 text-xs leading-relaxed text-ink/55">
+        Tap the card to see the answer. <span class="font-bold text-gold">★</span> marks an example answer where the sheet leaves a blank, so make it your own.
+      </p>
+
+      <div class="mt-4 flex flex-wrap gap-2">
+        <button id="furi" type="button" class="pill" data-on="true" aria-pressed="true">ふりがな</button>
+        <button id="shuffle" type="button" class="pill">Shuffle</button>
+        <button id="order" type="button" class="pill">In order</button>
+        <button id="hide" type="button" class="pill" data-on="false" aria-pressed="false">Hide known</button>
+      </div>
+
+      <div class="mt-4 flex items-center gap-3 text-sm">
+        <label class="flex items-center gap-2 text-ink/60">
+          Go to #
+          <input id="go" type="number" min="1" max="212" inputmode="numeric" autocomplete="off"
+                 class="w-20 rounded-lg border border-line bg-white px-2 py-1 text-ink outline-none focus:border-navy">
+        </label>
+        <p id="counter" aria-live="polite" class="ml-auto tabular-nums text-ink/60"></p>
+      </div>
+
+      <div role="progressbar" aria-label="Position in deck" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+           class="mb-5 mt-3 h-1 overflow-hidden rounded-full bg-line">
+        <div id="progress" class="h-full rounded-full bg-(--c) transition-[width] duration-300 motion-reduce:transition-none"></div>
+      </div>
+
+      <div id="scene" role="button" tabindex="0" aria-label="Flip card"
+           class="cursor-pointer select-none rounded-2xl perspective-[1600px]">
+        <div id="card" data-flipped="false"
+             class="grid min-h-72 transform-3d transition-transform duration-500 ease-flip motion-reduce:transition-none data-[flipped=true]:rotate-y-180 sm:min-h-80">
+
+          <div id="front" class="relative col-start-1 row-start-1 flex flex-col items-center justify-center gap-3 rounded-2xl border border-line bg-white px-6 py-12 text-center shadow-card backface-hidden">
+            <span id="no" class="absolute right-4 top-4 rotate-2 rounded-sm border-2 border-(--c) px-2 py-1 text-[11px] font-bold tracking-wide text-(--c)"></span>
+            <p class="text-xs font-medium tracking-widest text-ink/40">質問</p>
+            <p id="question" lang="ja" class="font-bold leading-loose break-words"></p>
+            <p class="absolute bottom-4 text-xs tracking-wide text-ink/40">Tap to flip</p>
+          </div>
+
+          <div id="back" aria-hidden="true" class="relative col-start-1 row-start-1 flex rotate-y-180 flex-col items-center justify-center gap-3 rounded-2xl bg-navy px-6 py-12 text-center text-paper shadow-card backface-hidden">
+            <span id="tag" class="absolute right-4 top-4 hidden rounded-sm border border-gold px-2 py-1 text-[11px] font-bold tracking-wide text-amber-300">★ Example</span>
+            <p class="text-xs font-medium tracking-widest text-paper/50">答え</p>
+            <div id="answers" lang="ja" class="space-y-1"></div>
+            <p id="note" class="mt-2 hidden max-w-xs text-xs leading-relaxed text-paper/70"></p>
+          </div>
+        </div>
+      </div>
+
+      <div id="empty" class="hidden rounded-2xl border border-line bg-white p-8 text-center shadow-card">
+        <p class="text-lg font-bold">All cards known</p>
+        <p class="mt-1 text-sm text-ink/60">There is nothing left to show while known cards are hidden.</p>
+        <button id="showAll" type="button" class="btn btn-primary mt-5">Show all cards</button>
+      </div>
+
+      <div class="mt-6 grid grid-cols-[1fr_auto_1fr] gap-3">
+        <button id="prev" type="button" class="btn">← Prev</button>
+        <button id="known" type="button" data-on="false"
+                class="btn px-4 data-[on=true]:border-emerald-600 data-[on=true]:bg-emerald-50 data-[on=true]:text-emerald-800">✓ Known</button>
+        <button id="next" type="button" class="btn btn-primary">Next →</button>
+      </div>
+
+      <p class="mt-6 text-center text-xs text-ink/40">Space to flip · ← → to move · swipe on touch screens</p>
+    </div>
+  </main>
+
+  <footer class="pb-8 text-center text-xs text-ink/35">
+    Made by <a href="https://andrewl.cv" target="_blank" rel="noopener" class="underline transition hover:text-seal">DORU</a>
+  </footer>
+
+  <script src="../assets/js/core.js"></script>
+  <script src="../data/conversation.js"></script>
+  <script src="../assets/js/conversation.js"></script>
+</body>
+</html>

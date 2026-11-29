@@ -20,6 +20,7 @@
       </a>
       <nav class="flex items-center gap-1 text-sm">
         <span class="mr-2 hidden text-xs text-ink/45 sm:inline">日本語フラッシュカード</span>
+        <a href="pages/conversation.html" class="rounded-full px-3 py-1.5 text-ink/60 transition hover:bg-paper-deep hover:text-ink">会話項目</a>
         <a href="pages/reviewer.html" class="rounded-full px-3 py-1.5 text-ink/60 transition hover:bg-paper-deep hover:text-ink">Review test</a>
       </nav>
     </div>
@@ -52,15 +53,27 @@
     <section id="seriesGrid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4"></section>
     <div id="panelSlot" class="mt-5"></div>
 
-    <a href="pages/reviewer.html"
-       class="group mt-10 flex items-center gap-4 rounded-2xl border border-line bg-white p-4 transition hover:-translate-y-0.5 hover:shadow-lift sm:p-5">
-      <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-ink text-xl font-black text-paper sm:size-14 sm:text-2xl">試</span>
-      <span class="min-w-0 flex-1">
-        <span class="block text-base font-bold sm:text-lg">Review test</span>
-        <span class="block text-xs text-ink/55">ステイアウト前のまとめテスト · Counters, dates, body parts, conjugation</span>
-      </span>
-      <span aria-hidden="true" class="text-ink/40 transition group-hover:translate-x-1">→</span>
-    </a>
+    <div class="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-5">
+      <a href="pages/conversation.html"
+         class="group flex items-center gap-4 rounded-2xl border border-line bg-white p-4 transition hover:-translate-y-0.5 hover:shadow-lift sm:p-5">
+        <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-seal text-xl font-black text-white sm:size-14 sm:text-2xl">話</span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-base font-bold sm:text-lg">会話項目</span>
+          <span class="block text-xs text-ink/55">212 interview questions with model answers</span>
+        </span>
+        <span aria-hidden="true" class="text-ink/40 transition group-hover:translate-x-1">→</span>
+      </a>
+
+      <a href="pages/reviewer.html"
+         class="group flex items-center gap-4 rounded-2xl border border-line bg-white p-4 transition hover:-translate-y-0.5 hover:shadow-lift sm:p-5">
+        <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-ink text-xl font-black text-paper sm:size-14 sm:text-2xl">試</span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-base font-bold sm:text-lg">Review test</span>
+          <span class="block text-xs text-ink/55">ステイアウト前のまとめテスト · Counters, dates, body parts, conjugation</span>
+        </span>
+        <span aria-hidden="true" class="text-ink/40 transition group-hover:translate-x-1">→</span>
+      </a>
+    </div>
 
     <footer class="mt-16 space-y-1 text-center text-xs text-ink/40">
       <p>Irodori 1・2・3 &nbsp;·&nbsp; Minna no Nihongo 1</p>
