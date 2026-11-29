@@ -44,8 +44,16 @@
 
   // ---- text helpers ----------------------------------------------------------
   const plainLength = (s) => [...s.replace(/\{([^|}]+)\|[^}]+\}/g, "$1")].length;
-  const questionSize = (n) => (n <= 14 ? "text-3xl sm:text-4xl" : n <= 28 ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl");
-  const answerSize = (n) => (n <= 14 ? "text-2xl sm:text-3xl" : n <= 28 ? "text-xl sm:text-2xl" : "text-lg sm:text-xl");
+  const questionSize = (n) => (n <= 12 ? "text-3xl leading-snug sm:text-4xl" : n <= 24 ? "text-2xl leading-snug sm:text-3xl" : "text-xl leading-snug sm:text-2xl");
+  const answerSize = (n) => (n <= 12 ? "text-2xl leading-snug sm:text-3xl" : n <= 24 ? "text-xl leading-snug sm:text-2xl" : "text-lg leading-snug sm:text-xl");
+
+  /** Replaces {{weekday}} style tokens with today's date. */
+  function fill(s) {
+    const tokens = dateTokens();
+    return s.replace(/\{\{(\w+)\}\}/g, (m, k) => tokens[k] ?? m);
+  }
+  /** Text for the speech voice: furigana readings replace their kanji. */
+  const spoken = (s) => fill(s).replace(/\{([^|}]+)\|([^}]+)\}/g, "$2");
 
   // ---- saved progress --------------------------------------------------------
   function load() {
@@ -87,18 +95,16 @@
     const card = BY_NO.get(list[pos]);
     current = card;
 
-    const tokens = dateTokens();
-    const fill = (s) => s.replace(/\{\{(\w+)\}\}/g, (m, k) => tokens[k] ?? m);
     const question = fill(card.q);
 
     $("no").textContent = `#${card.n}`;
-    $("question").className = `font-bold leading-loose break-words ${questionSize(plainLength(question))}`;
+    $("question").className = `text-center font-bold break-words ${questionSize(plainLength(question))}`;
     $("question").innerHTML = N.furigana(question);
 
     $("answers").innerHTML = card.a
       .map((line) => {
         const text = fill(line);
-        return `<p class="font-medium leading-loose break-words ${answerSize(plainLength(text))}">${N.furigana(text)}</p>`;
+        return `<p class="font-medium break-words ${answerSize(plainLength(text))}">${N.furigana(text)}</p>`;
       })
       .join("");
     $("tag").classList.toggle("hidden", !card.sample);
@@ -124,6 +130,7 @@
 
   /** Re-renders now, or once a flipped card has turned away so the next answer is not spoiled. */
   function update(wait) {
+    N.stopSpeaking();
     clearTimeout(swapTimer);
     if (wait && !N.prefersReducedMotion()) swapTimer = setTimeout(show, SWAP_DELAY_MS);
     else show();
@@ -187,6 +194,10 @@
 
   // ---- controls --------------------------------------------------------------
   $("scene").addEventListener("click", flip);
+  $("speak").addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (current) N.speak(current.a.map(spoken).join(" "));
+  });
   $("prev").addEventListener("click", () => go(-1));
   $("next").addEventListener("click", () => go(1));
   $("known").addEventListener("click", toggleKnown);

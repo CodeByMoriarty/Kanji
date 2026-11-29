@@ -25,51 +25,49 @@
   <main id="main" class="mx-auto w-full max-w-md flex-1 px-4 pb-12 pt-6 [--c:var(--color-seal)] sm:pt-10">
     <noscript><p class="rounded-2xl border border-line bg-white p-6 text-center text-sm text-ink/60">JavaScript is required to show the cards.</p></noscript>
 
+    <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs text-ink/55">
+      <a href="../index.html" class="hover:text-(--c)">Home</a>
+      <span aria-hidden="true">›</span>
+      <span class="text-ink/80" aria-current="page">会話項目</span>
+    </nav>
+
     <div id="stage" data-furi="on" class="data-[furi=off]:[&_rt]:hidden">
-      <p class="text-xs font-medium tracking-wide text-(--c)">Interview practice · 212 questions</p>
-      <h1 class="text-xl font-bold">会話項目</h1>
-      <p class="mt-1 text-xs leading-relaxed text-ink/55">
-        Tap the card to see the answer. <span class="font-bold text-gold">★</span> marks an example answer where the sheet leaves a blank, so make it your own.
-      </p>
-
-      <div class="mt-4 flex flex-wrap gap-2">
-        <button id="furi" type="button" class="pill" data-on="true" aria-pressed="true">ふりがな</button>
-        <button id="shuffle" type="button" class="pill">Shuffle</button>
-        <button id="order" type="button" class="pill">In order</button>
-        <button id="hide" type="button" class="pill" data-on="false" aria-pressed="false">Hide known</button>
+      <div class="mt-4 flex items-end justify-between gap-4">
+        <div class="min-w-0">
+          <p class="text-xs font-medium tracking-wide text-(--c)">Interview practice · 212 questions</p>
+          <h1 class="text-xl font-bold">会話項目</h1>
+        </div>
+        <p id="counter" aria-live="polite" class="shrink-0 text-sm tabular-nums text-ink/60"></p>
       </div>
 
-      <div class="mt-4 flex items-center gap-3 text-sm">
-        <label class="flex items-center gap-2 text-ink/60">
-          Go to #
-          <input id="go" type="number" min="1" max="212" inputmode="numeric" autocomplete="off"
-                 class="w-20 rounded-lg border border-line bg-white px-2 py-1 text-ink outline-none focus:border-navy">
-        </label>
-        <p id="counter" aria-live="polite" class="ml-auto tabular-nums text-ink/60"></p>
-      </div>
-
-      <div role="progressbar" aria-label="Position in deck" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
-           class="mb-5 mt-3 h-1 overflow-hidden rounded-full bg-line">
+      <div role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+           class="mb-6 mt-3 h-1 overflow-hidden rounded-full bg-line">
         <div id="progress" class="h-full rounded-full bg-(--c) transition-[width] duration-300 motion-reduce:transition-none"></div>
       </div>
 
-      <div id="scene" role="button" tabindex="0" aria-label="Flip card"
-           class="cursor-pointer select-none rounded-2xl perspective-[1600px]">
+      <div id="scene" class="h-72 cursor-pointer select-none perspective-[1600px] sm:h-80">
         <div id="card" data-flipped="false"
-             class="grid min-h-72 transform-3d transition-transform duration-500 ease-flip motion-reduce:transition-none data-[flipped=true]:rotate-y-180 sm:min-h-80">
+             class="relative size-full transform-3d transition-transform duration-500 ease-flip motion-reduce:transition-none data-[flipped=true]:rotate-y-180">
 
-          <div id="front" class="relative col-start-1 row-start-1 flex flex-col items-center justify-center gap-3 rounded-2xl border border-line bg-white px-6 py-12 text-center shadow-card backface-hidden">
+          <div id="front" class="face border border-line bg-white px-6 shadow-card">
             <span id="no" class="absolute right-4 top-4 rotate-2 rounded-sm border-2 border-(--c) px-2 py-1 text-[11px] font-bold tracking-wide text-(--c)"></span>
-            <p class="text-xs font-medium tracking-widest text-ink/40">質問</p>
-            <p id="question" lang="ja" class="font-bold leading-loose break-words"></p>
-            <p class="absolute bottom-4 text-xs tracking-wide text-ink/40">Tap to flip</p>
+            <p id="question" lang="ja" class="text-center font-bold break-words"></p>
+            <p class="absolute bottom-5 text-xs tracking-wide text-ink/40">Tap to flip</p>
           </div>
 
-          <div id="back" aria-hidden="true" class="relative col-start-1 row-start-1 flex rotate-y-180 flex-col items-center justify-center gap-3 rounded-2xl bg-navy px-6 py-12 text-center text-paper shadow-card backface-hidden">
-            <span id="tag" class="absolute right-4 top-4 hidden rounded-sm border border-gold px-2 py-1 text-[11px] font-bold tracking-wide text-amber-300">★ Example</span>
-            <p class="text-xs font-medium tracking-widest text-paper/50">答え</p>
+          <div id="back" aria-hidden="true" class="face rotate-y-180 bg-navy px-8 text-center text-paper shadow-card">
+            <span id="tag" class="mb-3 hidden rounded-sm border border-gold px-2 py-0.5 text-[11px] font-bold tracking-wide text-amber-300">★ Example · make it yours</span>
             <div id="answers" lang="ja" class="space-y-1"></div>
-            <p id="note" class="mt-2 hidden max-w-xs text-xs leading-relaxed text-paper/70"></p>
+            <div class="my-3 h-0.5 w-10 bg-gold"></div>
+            <button id="speak" type="button" aria-label="Listen" title="Listen"
+                    class="grid size-10 place-items-center rounded-full border border-paper/30 transition hover:bg-white/10 active:scale-95">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="size-5" aria-hidden="true">
+                <path d="M3 10v4h4l5 5V5L7 10H3z"/>
+                <path d="M16.5 12a4.5 4.5 0 0 0-2.5-4.03v8.06A4.5 4.5 0 0 0 16.5 12z"/>
+                <path d="M14 4.13v2.06a7 7 0 0 1 0 11.62v2.06a9 9 0 0 0 0-15.74z"/>
+              </svg>
+            </button>
+            <p id="note" class="mt-3 hidden max-w-xs text-xs leading-relaxed text-paper/70"></p>
           </div>
         </div>
       </div>
@@ -82,9 +80,27 @@
 
       <div class="mt-6 grid grid-cols-[1fr_auto_1fr] gap-3">
         <button id="prev" type="button" class="btn">← Prev</button>
-        <button id="known" type="button" data-on="false"
-                class="btn px-4 data-[on=true]:border-emerald-600 data-[on=true]:bg-emerald-50 data-[on=true]:text-emerald-800">✓ Known</button>
+        <button id="shuffle" type="button" class="btn px-4" aria-label="Shuffle cards" title="Shuffle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true">
+            <path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+          </svg>
+          Shuffle
+        </button>
         <button id="next" type="button" class="btn btn-primary">Next →</button>
+      </div>
+
+      <button id="known" type="button" data-on="false"
+              class="btn mt-3 w-full data-[on=true]:border-emerald-600 data-[on=true]:bg-emerald-50 data-[on=true]:text-emerald-800">✓ Known</button>
+
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+        <button id="furi" type="button" class="pill" data-on="true" aria-pressed="true">ふりがな</button>
+        <button id="hide" type="button" class="pill" data-on="false" aria-pressed="false">Hide known</button>
+        <button id="order" type="button" class="pill">In order</button>
+        <label class="flex items-center gap-2 pl-1 text-sm text-ink/60">
+          Go to #
+          <input id="go" type="number" min="1" max="212" inputmode="numeric" autocomplete="off"
+                 class="w-20 rounded-lg border border-line bg-white px-2 py-1 text-ink outline-none focus:border-navy">
+        </label>
       </div>
 
       <p class="mt-6 text-center text-xs text-ink/40">Space to flip · ← → to move · swipe on touch screens</p>

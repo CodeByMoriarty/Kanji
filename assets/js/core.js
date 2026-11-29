@@ -29,11 +29,44 @@
   const prefersReducedMotion = () =>
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /*
+   * The default Japanese voice is often a flat, robotic one. Prefer the natural
+   * voices a browser may offer for free (Edge "Natural", Chrome "Google 日本語",
+   * Apple Premium/Enhanced), and fall back to whatever Japanese voice exists.
+   */
+  let jaVoice = null;
+  const voiceScore = (v) =>
+    (/natural/i.test(v.name) ? 5 : 0) +
+    (/online/i.test(v.name) ? 4 : 0) +
+    (/google/i.test(v.name) ? 3 : 0) +
+    (/premium|enhanced/i.test(v.name) ? 3 : 0) +
+    (v.localService ? 0 : 1);
+
+  function pickVoice() {
+    if (!("speechSynthesis" in window)) return;
+    const ja = window.speechSynthesis
+      .getVoices()
+      .filter((v) => v.lang.replace("_", "-").toLowerCase().startsWith("ja"));
+    jaVoice = ja.sort((a, b) => voiceScore(b) - voiceScore(a))[0] || null;
+  }
+  if ("speechSynthesis" in window) {
+    pickVoice();
+    // Browsers load their voice list asynchronously.
+    window.speechSynthesis.addEventListener?.("voiceschanged", pickVoice);
+  }
+
   function speak(text, rate = 0.9) {
     if (!("speechSynthesis" in window)) return;
+    // Voice lists can appear after the page loads; refresh on each user request.
+    pickVoice();
+    if (!jaVoice) {
+      window.alert("No Japanese speech voice is installed. Add a Japanese voice in your browser or system settings, then reload this page.");
+      return;
+    }
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = "ja-JP";
+    utter.voice = jaVoice;
     utter.rate = rate;
     window.speechSynthesis.speak(utter);
   }
