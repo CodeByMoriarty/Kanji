@@ -1,88 +1,200 @@
-<!DOCTYPE html>
-<html lang="en" data-root="">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nihongo Cards — Japanese Flashcards</title>
-  <meta name="description" content="Vocabulary and sentence-pattern flashcards for Irodori and Minna no Nihongo.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/app.css">
-</head>
-<body class="min-h-screen bg-washi">
-
-  <header class="sticky top-0 z-30 border-b border-line bg-paper/85 backdrop-blur">
-    <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
-      <a href="index.html" class="flex items-center gap-2.5 font-bold tracking-tight">
-        <span class="grid size-8 place-items-center rounded-lg bg-ink text-lg font-black text-paper">あ</span>
-        Nihongo Cards
-      </a>
-      <nav class="flex items-center gap-1 text-sm">
-        <span class="mr-2 hidden text-xs text-ink/45 sm:inline">日本語フラッシュカード</span>
-        <a href="pages/conversation.html" class="rounded-full px-3 py-1.5 text-ink/60 transition hover:bg-paper-deep hover:text-ink">会話項目</a>
-        <a href="pages/reviewer.html" class="rounded-full px-3 py-1.5 text-ink/60 transition hover:bg-paper-deep hover:text-ink">Review test</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
-
-    <section class="pb-8 pt-10 text-center sm:pb-12 sm:pt-16">
-      <h1 class="text-3xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">Japanese Flashcards</h1>
-      <p class="mx-auto mt-3 max-w-2xl text-sm text-ink/60 sm:mt-4 sm:text-lg">
-        Vocabulary and sentence patterns, lesson by lesson. Pick a book, pick a lesson, flip the cards.
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Nihongo Cards has moved</title>
+    <meta
+      name="description"
+      content="Nihongo Cards has moved to kanji-v2.vercel.app — same flashcards, new home."
+    />
+    <meta name="theme-color" content="#fbf6ec" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23a2403b'/%3E%3Ctext x='50' y='72' font-size='62' text-anchor='middle' fill='%23fbf6ec' font-family='sans-serif' font-weight='bold'%3E%E3%81%82%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --paper: #fbf6ec;
+        --paper-deep: #f3ecdd;
+        --ink: #2a241c;
+        --line: #e4d8be;
+        --seal: #a2403b;
+        --gold: #b4893f;
+        --navy: #33506a;
+        --card: #ffffff;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #171310;
+          --paper-deep: #241d16;
+          --ink: #f3ecdd;
+          --line: #3d3325;
+          --seal: #e0786f;
+          --gold: #d3a856;
+          --card: #211a13;
+          color-scheme: dark;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 24px 16px;
+        background-color: var(--paper);
+        background-image:
+          radial-gradient(circle at 12% 8%, rgb(180 137 63 / 0.1), transparent 42%),
+          radial-gradient(circle at 92% 90%, rgb(51 80 106 / 0.09), transparent 46%);
+        background-attachment: fixed;
+        color: var(--ink);
+        font-family: "Zen Kaku Gothic New", ui-sans-serif, system-ui, "Hiragino Sans",
+          "Noto Sans JP", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      main {
+        width: 100%;
+        max-width: 640px;
+        text-align: center;
+        animation: rise 0.5s ease both;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .seal {
+        display: grid;
+        place-items: center;
+        width: 92px;
+        height: 92px;
+        margin: 0 auto;
+        border-radius: 24px;
+        background: var(--seal);
+        color: #fbf6ec;
+        font-size: 54px;
+        font-weight: 900;
+        box-shadow: 0 18px 36px -16px rgb(162 64 59 / 0.65);
+        transform: rotate(-3deg);
+      }
+      .kicker {
+        margin: 28px 0 0;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.32em;
+        color: var(--seal);
+      }
+      h1 {
+        margin: 12px 0 0;
+        font-size: clamp(40px, 9vw, 64px);
+        font-weight: 900;
+        line-height: 1.08;
+        letter-spacing: -0.01em;
+      }
+      h1 .accent {
+        color: var(--seal);
+      }
+      p.lead {
+        margin: 18px auto 0;
+        max-width: 480px;
+        font-size: clamp(16px, 4vw, 19px);
+        line-height: 1.6;
+        opacity: 0.72;
+      }
+      .move {
+        display: block;
+        margin: 36px auto 0;
+        max-width: 520px;
+        padding: 26px 28px;
+        border-radius: 20px;
+        background: var(--ink);
+        color: var(--paper);
+        text-decoration: none;
+        box-shadow: 0 22px 40px -18px rgb(42 36 28 / 0.55);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+      .move:hover {
+        transform: translateY(-2px) scale(1.01);
+        box-shadow: 0 28px 48px -18px rgb(42 36 28 / 0.6);
+      }
+      .move:active {
+        transform: scale(0.99);
+      }
+      .move .big {
+        display: block;
+        font-size: clamp(24px, 6vw, 32px);
+        font-weight: 900;
+        line-height: 1.2;
+      }
+      .move .url {
+        display: block;
+        margin-top: 8px;
+        font-size: clamp(15px, 4vw, 18px);
+        font-weight: 700;
+        color: var(--gold);
+        word-break: break-all;
+      }
+      .note {
+        margin: 22px auto 0;
+        font-size: 14px;
+        opacity: 0.55;
+      }
+      footer {
+        margin-top: 48px;
+        font-size: 13px;
+        opacity: 0.5;
+      }
+      footer a {
+        color: inherit;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      footer a:hover {
+        color: var(--seal);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        main {
+          animation: none;
+        }
+        .move {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="seal" aria-hidden="true">あ</div>
+      <p class="kicker">引っ越しました · WE MOVED</p>
+      <h1>This website has <span class="accent">moved</span></h1>
+      <p class="lead">
+        Nihongo Cards now lives at a new address — same Irodori and Minna no
+        Nihongo flashcards, rebuilt and faster. Update your bookmark!
       </p>
-    </section>
-
-    <div class="mb-8 flex justify-center sm:mb-10">
-      <div id="tabs" role="tablist" class="inline-flex w-full rounded-full border border-line bg-paper-deep p-1 sm:w-auto">
-        <button type="button" role="tab" data-tab="vocab"
-                class="flex-1 rounded-full px-5 py-2.5 text-sm font-medium transition data-[on=true]:bg-ink data-[on=true]:text-paper data-[on=true]:shadow sm:flex-none sm:px-8">
-          ことば <span class="text-xs opacity-60">Vocabulary</span>
-        </button>
-        <button type="button" role="tab" data-tab="grammar"
-                class="flex-1 rounded-full px-5 py-2.5 text-sm font-medium transition data-[on=true]:bg-ink data-[on=true]:text-paper data-[on=true]:shadow sm:flex-none sm:px-8">
-          文型 <span class="text-xs opacity-60">Sentence Patterns</span>
-        </button>
-      </div>
-    </div>
-
-    <noscript><p class="text-center text-sm text-ink/60">JavaScript is required to browse lessons.</p></noscript>
-
-    <section id="seriesGrid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4"></section>
-    <div id="panelSlot" class="mt-5"></div>
-
-    <div class="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-5">
-      <a href="pages/conversation.html"
-         class="group flex items-center gap-4 rounded-2xl border border-line bg-white p-4 transition hover:-translate-y-0.5 hover:shadow-lift sm:p-5">
-        <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-seal text-xl font-black text-white sm:size-14 sm:text-2xl">話</span>
-        <span class="min-w-0 flex-1">
-          <span class="block text-base font-bold sm:text-lg">会話項目</span>
-          <span class="block text-xs text-ink/55">212 interview questions with model answers</span>
-        </span>
-        <span aria-hidden="true" class="text-ink/40 transition group-hover:translate-x-1">→</span>
+      <a class="move" href="https://kanji-v2.vercel.app/">
+        <span class="big">Click here to go to the new site →</span>
+        <span class="url">kanji-v2.vercel.app</span>
       </a>
-
-      <a href="pages/reviewer.html"
-         class="group flex items-center gap-4 rounded-2xl border border-line bg-white p-4 transition hover:-translate-y-0.5 hover:shadow-lift sm:p-5">
-        <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-ink text-xl font-black text-paper sm:size-14 sm:text-2xl">試</span>
-        <span class="min-w-0 flex-1">
-          <span class="block text-base font-bold sm:text-lg">Review test</span>
-          <span class="block text-xs text-ink/55">ステイアウト前のまとめテスト · Counters, dates, body parts, conjugation</span>
-        </span>
-        <span aria-hidden="true" class="text-ink/40 transition group-hover:translate-x-1">→</span>
-      </a>
-    </div>
-
-    <footer class="mt-16 space-y-1 text-center text-xs text-ink/40">
-      <p>Irodori 1・2・3 &nbsp;·&nbsp; Minna no Nihongo 1</p>
-      <p>Made by <a href="https://portfoliokoto.vercel.app/" target="_blank" rel="noopener" class="underline transition hover:text-seal">DORU</a></p>
-    </footer>
-  </main>
-
-  <script src="data/catalog.js"></script>
-  <script src="assets/js/core.js"></script>
-  <script src="assets/js/home.js"></script>
-</body>
+      <p class="note">404 · The page you are looking for is at the new home now.</p>
+      <footer>
+        Nihongo Cards · Made by
+        <a href="https://www.andrewl.cv/" target="_blank" rel="noreferrer">DORU</a>
+      </footer>
+    </main>
+  </body>
 </html>
