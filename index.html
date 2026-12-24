@@ -8,10 +8,10 @@
       name="description"
       content="Nihongo Cards has moved to kanji.andrewl.cv — same flashcards, new home."
     />
-    <meta name="theme-color" content="#fbf6ec" />
+    <meta name="theme-color" content="#faf4e8" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23a2403b'/%3E%3Ctext x='50' y='72' font-size='62' text-anchor='middle' fill='%23fbf6ec' font-family='sans-serif' font-weight='bold'%3E%E3%81%82%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23a2403b'/%3E%3Ctext x='50' y='72' font-size='62' text-anchor='middle' fill='%23faf4e8' font-family='sans-serif' font-weight='bold'%3E%E3%81%82%3C/text%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,21 +21,18 @@
     />
     <style>
       :root {
-        --paper: #fbf6ec;
-        --paper-deep: #f3ecdd;
-        --ink: #2a241c;
-        --line: #e4d8be;
+        --paper: #faf4e8;
+        --ink: #292118;
+        --line: #e6d9bd;
         --seal: #a2403b;
         --gold: #b4893f;
-        --navy: #33506a;
-        --card: #ffffff;
+        --card: #fffdf8;
         color-scheme: light;
       }
       @media (prefers-color-scheme: dark) {
         :root {
           --paper: #171310;
-          --paper-deep: #241d16;
-          --ink: #f3ecdd;
+          --ink: #f1e7d2;
           --line: #3d3325;
           --seal: #e0786f;
           --gold: #d3a856;
@@ -43,148 +40,156 @@
           color-scheme: dark;
         }
       }
-      * {
-        box-sizing: border-box;
-      }
+      * { box-sizing: border-box; }
       body {
         margin: 0;
         min-height: 100dvh;
         display: grid;
         place-items: center;
-        padding: 24px 16px;
+        padding: 32px 16px;
         background-color: var(--paper);
         background-image:
-          radial-gradient(circle at 12% 8%, rgb(180 137 63 / 0.1), transparent 42%),
-          radial-gradient(circle at 92% 90%, rgb(51 80 106 / 0.09), transparent 46%);
-        background-attachment: fixed;
+          radial-gradient(circle at 15% 0%, rgb(180 137 63 / 0.08), transparent 45%),
+          radial-gradient(circle at 90% 100%, rgb(162 64 59 / 0.06), transparent 45%);
         color: var(--ink);
         font-family: "Zen Kaku Gothic New", ui-sans-serif, system-ui, "Hiragino Sans",
           "Noto Sans JP", sans-serif;
         -webkit-font-smoothing: antialiased;
       }
-      main {
+      .card {
+        position: relative;
         width: 100%;
-        max-width: 640px;
+        max-width: 560px;
+        padding: 48px 40px 40px;
         text-align: center;
-        animation: rise 0.5s ease both;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        box-shadow: 0 24px 48px -24px rgb(41 33 24 / 0.25);
+        animation: rise 0.45s ease both;
       }
       @keyframes rise {
-        from {
-          opacity: 0;
-          transform: translateY(14px);
-        }
-        to {
-          opacity: 1;
-          transform: none;
-        }
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: none; }
+      }
+      .side {
+        position: absolute;
+        top: 40px;
+        right: 22px;
+        writing-mode: vertical-rl;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.45em;
+        color: var(--gold);
+        opacity: 0.85;
       }
       .seal {
         display: grid;
         place-items: center;
-        width: 92px;
-        height: 92px;
+        width: 84px;
+        height: 84px;
         margin: 0 auto;
-        border-radius: 24px;
-        background: var(--seal);
-        color: #fbf6ec;
-        font-size: 54px;
+        border-radius: 22px;
+        background: linear-gradient(145deg, #b14a44, #8f3531);
+        color: #faf4e8;
+        font-size: 50px;
         font-weight: 900;
-        box-shadow: 0 18px 36px -16px rgb(162 64 59 / 0.65);
+        box-shadow: 0 16px 32px -14px rgb(162 64 59 / 0.6);
         transform: rotate(-3deg);
       }
-      .kicker {
-        margin: 28px 0 0;
-        font-size: 13px;
+      .brand {
+        margin: 22px 0 0;
+        font-size: 15px;
         font-weight: 700;
-        letter-spacing: 0.32em;
-        color: var(--seal);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        opacity: 0.55;
       }
       h1 {
-        margin: 12px 0 0;
-        font-size: clamp(40px, 9vw, 64px);
+        margin: 10px 0 0;
+        font-size: clamp(34px, 8vw, 48px);
         font-weight: 900;
-        line-height: 1.08;
+        line-height: 1.12;
         letter-spacing: -0.01em;
       }
-      h1 .accent {
-        color: var(--seal);
-      }
-      p.lead {
-        margin: 18px auto 0;
-        max-width: 480px;
-        font-size: clamp(16px, 4vw, 19px);
-        line-height: 1.6;
+      h1 .accent { color: var(--seal); }
+      .lead {
+        margin: 16px auto 0;
+        max-width: 420px;
+        font-size: 16px;
+        line-height: 1.65;
         opacity: 0.72;
       }
+      .route {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin: 28px auto 0;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .route .old { opacity: 0.45; text-decoration: line-through; }
+      .route .arrow { color: var(--seal); font-size: 18px; }
+      .route .new { color: var(--seal); }
       .move {
         display: block;
-        margin: 36px auto 0;
-        max-width: 520px;
-        padding: 26px 28px;
-        border-radius: 20px;
-        background: var(--ink);
-        color: var(--paper);
+        margin: 22px auto 0;
+        padding: 22px 24px;
+        border-radius: 18px;
+        background: linear-gradient(145deg, #b14a44, #8f3531);
+        color: #faf4e8;
         text-decoration: none;
-        box-shadow: 0 22px 40px -18px rgb(42 36 28 / 0.55);
+        box-shadow: 0 18px 36px -16px rgb(162 64 59 / 0.65);
         transition: transform 0.15s ease, box-shadow 0.15s ease;
       }
       .move:hover {
-        transform: translateY(-2px) scale(1.01);
-        box-shadow: 0 28px 48px -18px rgb(42 36 28 / 0.6);
+        transform: translateY(-2px);
+        box-shadow: 0 24px 42px -16px rgb(162 64 59 / 0.7);
       }
-      .move:active {
-        transform: scale(0.99);
-      }
+      .move:active { transform: scale(0.99); }
       .move .big {
         display: block;
-        font-size: clamp(24px, 6vw, 32px);
+        font-size: clamp(21px, 5.5vw, 27px);
         font-weight: 900;
-        line-height: 1.2;
+        line-height: 1.25;
       }
       .move .url {
         display: block;
-        margin-top: 8px;
-        font-size: clamp(15px, 4vw, 18px);
+        margin-top: 6px;
+        font-size: 15px;
         font-weight: 700;
-        color: var(--gold);
+        opacity: 0.85;
         word-break: break-all;
       }
-      .note {
-        margin: 22px auto 0;
-        font-size: 14px;
-        opacity: 0.55;
-      }
-      footer {
-        margin-top: 48px;
-        font-size: 13px;
-        opacity: 0.5;
-      }
-      footer a {
-        color: inherit;
-        font-weight: 700;
-        text-decoration: none;
-      }
-      footer a:hover {
-        color: var(--seal);
+      .note { margin: 20px auto 0; font-size: 13.5px; opacity: 0.55; }
+      footer { margin-top: 28px; font-size: 13px; opacity: 0.5; }
+      footer a { color: inherit; font-weight: 700; text-decoration: none; }
+      footer a:hover { color: var(--seal); }
+      @media (max-width: 480px) {
+        .card { padding: 40px 24px 32px; }
+        .side { display: none; }
       }
       @media (prefers-reduced-motion: reduce) {
-        main {
-          animation: none;
-        }
-        .move {
-          transition: none;
-        }
+        .card { animation: none; }
+        .move { transition: none; }
       }
     </style>
   </head>
   <body>
-    <main>
+    <main class="card">
+      <span class="side" aria-hidden="true">引っ越しました</span>
       <div class="seal" aria-hidden="true">あ</div>
-      <p class="kicker">引っ越しました · WE MOVED</p>
+      <p class="brand">Nihongo Cards</p>
       <h1>This website has <span class="accent">moved</span></h1>
       <p class="lead">
-        Nihongo Cards now lives at a new address — same Irodori and Minna no
-        Nihongo flashcards, rebuilt and faster. Update your bookmark!
+        Same Irodori and Minna no Nihongo flashcards, rebuilt and faster —
+        now at a new address. Please update your bookmark.
+      </p>
+      <p class="route" aria-hidden="true">
+        <span class="old">old address</span>
+        <span class="arrow">→</span>
+        <span class="new">kanji.andrewl.cv</span>
       </p>
       <a class="move" href="https://kanji.andrewl.cv/">
         <span class="big">Click here to go to the new site →</span>
